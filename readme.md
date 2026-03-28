@@ -8,8 +8,6 @@
 
 #### Hamleler ekranda gösterilir: "Bilgisayarın Hamlesi: Taş" gibi.
 
-#### Baş harf büyük gösterim ile Türkçe karakterler düzgün.
-
 #### Yeniden oyna butonu ile oyun sıfırlanabilir.
 
 #### LocalStorage kullanılarak skorlar sayfa yenilense bile saklanır.

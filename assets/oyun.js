@@ -1,44 +1,69 @@
 
-let skor = localStorage.getItem("skor") ? parseInt(localStorage.getItem("skor")) : 0;
+let skor = localStorage.getItem("skor") ?
+  parseInt(localStorage.getItem("skor")) : 0;
+document.getElementById("skor").innerHTML = `Toplam Skorunuz: ${skor}`;
 
-document.getElementById("skor").innerText = "Skor: " + skor;
+let tasBtn = document.getElementById("tasBtn");
+let kagitBtn = document.getElementById("kagitBtn");
+let makasBtn = document.getElementById("makasBtn");
+let kazanan = document.getElementById("kazanan");
 
-let butonlar = document.querySelectorAll(".butonlar");
-
-butonlar.forEach(btn => {
-
-  btn.addEventListener("click", () => {
-    let secimim = btn.id;
-    let bilgisayar = ["tas", "kagit", "makas"].at(Math.floor(Math.random() * 3));
-
-    document.getElementById("bilgisayarHamlesi").innerText = "Bilgisayarın Hamlesi:" + bilgisayar.charAt(0).toUpperCase() + bilgisayar.slice(1);
-
-    if (secimim === bilgisayar) {
-      document.getElementById("kazanan").innerText = "Kazanan: Berabere";
-    } else if ((secimim === "tas" && bilgisayar === "makas") ||
-      (secimim === "kagit" && bilgisayar === "tas") ||
-      (secimim === "makas" && bilgisayar === "kagit")
-    ) {
-      document.getElementById("kazanan").innerText = "Kazanan: Sizsiniz";
-      skor += 10;
-    } else {
-      document.getElementById("kazanan").innerText = "Kazanan: Bilgisayar";
-      skor -= 10;
-    }
-    document.getElementById("skor").innerText = "Skor:" + skor;
-    localStorage.setItem("skor", skor);
-  });
-
+tasBtn.addEventListener("click", function () {
+  oyunBaslat("taş");
+});
+kagitBtn.addEventListener("click", function () {
+  oyunBaslat("kağıt");
+});
+makasBtn.addEventListener("click", function () {
+  oyunBaslat("makas");
 });
 
-document.getElementById("yenidenOyna").addEventListener("click", () => {
+let yenidenOyna = document.getElementById("yenidenOyna");
+yenidenOyna.addEventListener("click", function () {
+
+  document.getElementById("bilgisayarHamlesi").innerHTML = `Bilgisayarın Hamlesi: `;
+  kazanan.innerHTML = `Kazanan: `;
   skor = 0;
+  document.getElementById("skor").innerHTML = `Toplam Skorunuz: 0`;
   localStorage.setItem("skor", skor);
-  document.getElementById("skor").innerText = "Skor: " + skor;
-  document.getElementById("bilgisayarHamlesi").innerText = "Bilgisayar Hamlesi: " + bilgisayar;
-  document.getElementById("kazanan").innerText = "Kazanan: ";
-});
 
+})
+
+
+function oyunBaslat(kullaniciSecimi) {
+  let rastgeleSayi = Math.floor(Math.random() * 3);
+  let bilgisayarSecimi;
+
+  if (rastgeleSayi === 0) {
+    bilgisayarSecimi = "taş";
+  } else if (rastgeleSayi === 1) {
+    bilgisayarSecimi = "kağıt";
+  } else {
+    bilgisayarSecimi = "makas";
+  }
+
+  document.getElementById("bilgisayarHamlesi").innerHTML = `Bilgisayarın Hamlesi: ${bilgisayarSecimi.charAt(0).toUpperCase() + bilgisayarSecimi.slice(1).toLowerCase()}`;
+
+  if (kullaniciSecimi === bilgisayarSecimi) {
+    kazanan.innerHTML = `Kazanan: Berabere`;
+  }
+  else if (
+    (kullaniciSecimi === "taş" && bilgisayarSecimi === "makas") ||
+    (kullaniciSecimi === "kağıt" && bilgisayarSecimi === "taş") ||
+    (kullaniciSecimi === "makas" && bilgisayarSecimi === "kağıt")
+  ) {
+    kazanan.innerHTML = `Kazanan: Sen`;
+    skor += 10;
+  }
+  else {
+    kazanan.innerHTML = `Kazanan: Bilgisayar`;
+    skor -= 10;
+  }
+
+  document.getElementById("skor").innerHTML = `Toplam Skorunuz: ${skor}`;
+  localStorage.setItem("skor", skor);
+
+}
 
 
 
